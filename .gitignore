@@ -18,6 +18,7 @@
 
 # PDF gerado (descomente a linha abaixo se quiser versionar o PDF)
 main.pdf
+main-cega.pdf
 
 # ---------------------------------------------------------------------
 # Sistema operacional / editores

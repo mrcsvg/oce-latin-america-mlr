@@ -1,0 +1,54 @@
+% =====================================================================
+%  sbc-fallback.sty
+%  Aproximação local do modelo de artigos da SBC, usada SOMENTE quando
+%  o arquivo oficial sbc-template.sty não está na pasta. Serve para
+%  compilar o rascunho e estimar o número de páginas.
+%
+%  Para a submissão, copie para esta pasta os arquivos oficiais
+%  sbc-template.sty e sbc.bst (pacote "modelosparapublicaodeartigos"
+%  da SBC, também disponível como template no Overleaf). O main.tex
+%  passa a usá-los automaticamente.
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sbc-fallback}[2026/12/07 aproximacao do modelo SBC (rascunho)]
+
+\RequirePackage{mathptmx}
+\RequirePackage[scaled=0.9]{helvet}
+\RequirePackage[a4paper,top=3.5cm,bottom=2.5cm,left=3cm,right=3cm]{geometry}
+\RequirePackage{titlesec}
+\RequirePackage[font={sf,bf,small},labelsep=period]{caption}
+
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{6pt}
+\pagestyle{empty}
+
+\titleformat{\section}{\normalfont\fontsize{13}{15}\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{0pt}
+\titlespacing*{\subsection}{0pt}{12pt}{0pt}
+
+\newcommand{\inst}[1]{\textsuperscript{#1}}
+\newcommand{\email}[1]{\texttt{#1}}
+\newcommand{\sbc@address}{}
+\newcommand{\address}[1]{\renewcommand{\sbc@address}{#1}}
+
+\renewcommand{\maketitle}{%
+  \thispagestyle{empty}%
+  \begin{center}
+    \vspace*{12pt}
+    {\fontsize{16}{19}\bfseries\@title\par}
+    \vspace{12pt}
+    {\normalsize\bfseries\@author\par}
+    \vspace{12pt}
+    {\normalsize\sbc@address\par}
+  \end{center}
+  \vspace{6pt}}
+
+\renewenvironment{abstract}{%
+  \list{}{\leftmargin=0.8cm\rightmargin=0.8cm\topsep=6pt}%
+  \item\relax\itshape\textbf{Abstract.} }{\endlist}
+\newenvironment{resumo}{%
+  \list{}{\leftmargin=0.8cm\rightmargin=0.8cm\topsep=6pt}%
+  \item\relax\itshape\textbf{Resumo.} }{\endlist}
+
+\endinput

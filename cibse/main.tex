@@ -1,0 +1,341 @@
+% =====================================================================
+%  CIbSE 2027 — Emerging ideas paper (máximo de 8 páginas, modelo da SBC)
+%
+%  Experimenting under Scarcity: A Research Agenda for Online Controlled
+%  Experimentation Grounded in Latin American Industrial Practice
+%
+%  RASCUNHO. Recorte complementar ao manuscrito da AtoZ (raiz do
+%  repositório): lá está o diagnóstico da lacuna; aqui, a agenda de
+%  pesquisa. Ver docs/plano-dois-artigos.md.
+%
+%  Compilação:  make   (nesta pasta)   ou   make cibse   (na raiz)
+%  Para a submissão, copiar para esta pasta sbc-template.sty e sbc.bst
+%  (modelo oficial da SBC); sem eles, compila com uma aproximação local.
+%
+%  Linhas marcadas com "PENDENTE (autor)" exigem decisão ou conferência
+%  do autor antes do envio.
+% =====================================================================
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[12pt]{article}
+
+\IfFileExists{sbc-template.sty}{%
+  \usepackage{sbc-template}%
+}{%
+  \usepackage{sbc-fallback}%
+}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,url}
+\usepackage{booktabs,tabularx,array}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\sloppy
+
+\title{Experimenting under Scarcity: A Research Agenda for Online\\
+Controlled Experimentation Grounded in Latin American\\ Industrial Practice}
+
+% PENDENTE (autor): definir coautoria com a orientação e a forma de citar o
+% vínculo profissional (segunda filiação ou apenas a nota de divulgação ao
+% final), depois de combinado com a empresa.
+\author{Marcus Garcia\inst{1}}
+
+\address{Programa de P\'os-Gradua\c{c}\~ao em Ci\^encia de Dados (PPGCD)\\
+  Universidade Federal do Paran\'a (UFPR) -- Curitiba, PR -- Brazil
+  \email{marcus.garcia@ufpr.br}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Research on online controlled experimentation (OCE) is written almost entirely
+from large platforms of the Global North, and its open problems are framed
+from that standpoint: too little traffic, heterogeneous markets, interference
+between units, changes that cannot be randomized. We argue that these
+exceptions are the default operating conditions of digital companies in Latin
+America, which makes the region a natural laboratory for them. Drawing on a
+catalog of publicly documented practice (29 documents from eight companies in
+four countries), we derive six research problems, each anchored in a
+documented regional case and in a gap acknowledged by reference reviews, and
+sketch a feasible study for each. Because this practice rarely reaches the
+indexed literature, we also outline pathways for converting it into
+peer-reviewed evidence.
+\end{abstract}
+
+\section{Introduction}
+
+Online controlled experimentation (OCE), or A/B testing, exposes a random
+fraction of the real users of a production system to a modified variant and
+measures the causal effect of the change on business and behavioral metrics
+\cite{kohavi2020trustworthy}. The practices, statistics and platforms that
+sustain it have been documented in the scientific literature mostly by large
+technology companies \cite{gupta2019top,xie2016improving,fabijan2017evolution},
+and the secondary studies that organize the field are authored entirely from
+the Global North
+\cite{quin2024abtesting,auer2021controlled,ros2018continuous,larsen2024statistical}.
+
+This has two consequences. The first is regional invisibility: in the reference
+systematic review of A/B testing, only 3 of the 143 primary studies carry an
+identified Latin American affiliation \cite{quin2024abtesting,garcia2026gap}.
+The second, which is the subject of this paper, is that the field's list of
+open problems is written from the standpoint of platforms with very large user
+bases. Low statistical power, heterogeneous treatment effects across markets,
+interference between units and decisions that cannot be randomized appear in
+that literature as challenges at the frontier
+\cite{gupta2019top,larsen2024statistical}.
+
+Meanwhile, digital companies in Latin America run experimentation programs and
+describe them in public. Nubank documented its production use of CUPED
+variance reduction \cite{borges2025cuped}; Mercado Libre describes an in-house
+A/B testing platform with online Bayesian optimization and multi-armed bandits
+\cite{ciruzzi2020abtesting}; Globo presents its own platform for experiments
+at broadcasting scale \cite{magalhaes2025globoab}; Ita\'u Unibanco reports the
+use of bandits and a model experimentation environment
+\cite{nishimoto2021bandits,itautech2023jornada}; and LATAM Airlines published
+temporal switchback designs for pricing experiments
+\cite{ferrariortiz2026switchback}.
+
+The emerging idea we put forward is to read the region's constraints as a
+research asset. What the literature treats as an exception is, in Latin
+America, the ordinary condition under which experiments are designed and run:
+scarce traffic, many national markets under one product, marketplaces and
+pricing systems where units interfere, and infrastructure that does not match
+the setting assumed by vendors. The region does not need to construct
+artificial scenarios to study these problems, because its companies already
+operate inside them. We call this program \emph{experimentation under
+scarcity}. The paper contributes (i) six research problems, each anchored in a
+publicly documented regional case and in a gap acknowledged by reference
+reviews; (ii) a sketch of a feasible study for each problem; and (iii) a set of
+pathways for turning the resulting practice into peer-reviewed evidence. We
+make no claim of validation: the preliminary evidence is the existence and the
+content of the documented cases.
+
+\section{Evidence Base}
+
+We adopt the construct of OCE defined by four elements that must hold
+together: a production system, real end users, random assignment between
+variants, and a product or engineering decision as the purpose
+\cite{fabijan2017evolution,kohavi2020trustworthy}. The cases come from the
+grey layer of an ongoing multivocal literature review
+\cite{garousi2019guidelines} of OCE in Latin America, whose identification
+phase and gap analysis are reported in a companion article
+\cite{garcia2026gap}. That article asks why the regional practice is absent
+from the indexed literature; this paper asks what research that practice makes
+possible, and the two questions share only the catalog as source.
+
+The catalog started from 41 candidate companies, assembled from listings of
+high-growth digital companies in the region crossed with the existence of an
+engineering blog and signs of experimentation practice. Sources (engineering
+blogs, talks, vendor case studies and preprints) were collected in seven
+rounds in Portuguese, Spanish and English, archived at capture, and are
+appraised against the AACODS checklist \cite{tyndall2010aacods} and the
+authority levels of \cite{garousi2019guidelines}. Eight companies from four
+countries (Argentina, Brazil, Chile and Colombia) showed direct evidence of
+practice, in 29 documents from 22 sources. All documents have corporate
+authorship, and a single preprint touches the academic circuit. Throughout, we
+write \emph{publicly documented practice} rather than \emph{practice}:
+engineering blogs measure visibility, not prevalence.
+
+\section{Six Problems the Region Is Positioned to Study}
+
+Table~\ref{tab:agenda} summarizes the agenda. Each problem pairs a condition
+that is ordinary in the region with a documented case and with the status of
+the corresponding topic in the reference literature. For each, we state a
+research question and outline a study that the companies involved could
+support without disclosing business metrics.
+
+\begin{table}[ht]
+\centering
+\caption{Research agenda derived from publicly documented regional practice}
+\label{tab:agenda}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l>{\hsize=0.92\hsize}Y>{\hsize=1.0\hsize}Y>{\hsize=1.08\hsize}Y@{}}
+\toprule
+ & \textbf{Problem and regional condition} & \textbf{Documented regional case}
+ & \textbf{Status in the reference literature} \\
+\midrule
+P1 & Low statistical power: traffic far below that of global platforms
+   & CUPED in production at Nubank \cite{borges2025cuped}
+   & Variance reduction flagged as little explored \cite{quin2024abtesting} \\
+\addlinespace
+P2 & Adaptive allocation when traffic is scarce
+   & Bandits at Ita\'u \cite{nishimoto2021bandits}; online Bayesian
+     optimization at Mercado Libre \cite{ciruzzi2020abtesting}
+   & Covered, but concentrated on large platforms \\
+\addlinespace
+P3 & In-house platforms under heterogeneous infrastructure
+   & Platforms built independently at Mercado Libre
+     \cite{ciruzzi2020abtesting}, Globo \cite{magalhaes2025globoab} and
+     Ita\'u \cite{itautech2023jornada}
+   & Discussed as build or buy; no study explains the regional choice \\
+\addlinespace
+P4 & One product across many national markets
+   & Regional operators such as Mercado Libre and Rappi
+   & Effect heterogeneity treated as a robustness check \\
+\addlinespace
+P5 & Interference between units in pricing and marketplaces
+   & Temporal switchback at LATAM Airlines \cite{ferrariortiz2026switchback}
+   & Open design problem \cite{larsen2024statistical} \\
+\addlinespace
+P6 & Decisions that cannot be randomized
+   & Bayesian structural time series in mobile games at Wildlife Studios
+   & Statistical frontier \cite{larsen2024statistical} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{P1. Low statistical power.} With samples much smaller than those of
+global platforms, variance reduction stops being an optimization and becomes a
+condition of viability. CUPED \cite{deng2013cuped} was introduced, and later
+examined \cite{xie2016improving}, on very large platforms; its documented use
+at Nubank \cite{borges2025cuped} shows the technique operating in the region.
+\emph{Question:} below which traffic levels do variance reduction techniques
+change which experiments are feasible, and by how much? \emph{Study:} a
+multi-company census of statistical power in which each participant reports,
+per class of experiment, eligible traffic, pre-period correlation and the
+variance reduction achieved. All quantities are ratios, so the census can be
+published without revealing metric levels.
+
+\textbf{P2. Adaptive allocation under scarce traffic.} Multi-armed bandits
+promise better use of scarce traffic but trade inference for regret. Their use
+is documented at Ita\'u \cite{nishimoto2021bandits} and, with online Bayesian
+optimization, at Mercado Libre \cite{ciruzzi2020abtesting}. \emph{Question:}
+under which traffic and horizon conditions does adaptive allocation lead to
+better product decisions than a fixed-horizon test? \emph{Study:} simulations
+calibrated with anonymized traffic and effect-size distributions from
+participating companies, followed by paired field comparisons that report the
+quality of the decision, not only cumulative regret.
+
+\textbf{P3. In-house platforms.} The build-or-buy discussion assumes a vendor
+market suited to the buyer's setting. In the catalog, in-house construction
+prevails, and no study explains why. \emph{Question:} what leads regional
+companies to build their experimentation platforms? \emph{Study:} a
+multiple-case study with platform teams, using the evolution model of
+\cite{fabijan2017evolution} as the analytical lens. Cost in foreign currency,
+constraints on data location and fit with existing stacks are candidate
+explanations to be tested, not findings.
+
+\textbf{P4. Multi-country experiments.} A single launch may span currencies,
+regulations, devices and network conditions, which makes effects heterogeneous
+by construction rather than by accident. Regional operators such as Mercado
+Libre and Rappi run one product across many national markets.
+\emph{Question:} how should experiments be designed and analyzed when
+between-country heterogeneity is expected in advance? \emph{Study:} a
+re-analysis of past multi-country experiments comparing pooled, stratified and
+per-country decisions under pre-specified hierarchical models.
+
+\textbf{P5. Interference and switchback designs.} Interference between units
+is an open design problem \cite{larsen2024statistical}, and switchback designs
+are one response to it \cite{bojinov2023switchback}. The LATAM Airlines
+preprint on pricing experiments \cite{ferrariortiz2026switchback} is the only
+case in the catalog that reached an open repository. \emph{Question:} how do
+temporal switchback and cluster-level designs perform with few clusters and
+strong carryover, as in pricing and logistics? \emph{Study:} replications of
+the published design in other regional settings where interference is the
+norm, such as delivery marketplaces, reporting precision gains over naive
+designs.
+
+\textbf{P6. Quasi-experiments.} Where randomization is infeasible, the catalog
+documents quasi-experimental causal inference, including Bayesian structural
+time series \cite{brodersen2015causal} in mobile games. \emph{Question:} how
+far do quasi-experimental estimates depart from randomized benchmarks in the
+same systems? \emph{Study:} within-study comparisons that re-estimate, with
+the quasi-experimental method, effects for which a randomized experiment
+exists.
+
+Two observations cut across the six problems. The documented practice applies
+OCE beyond the product surface, in revenue management, in the design of
+pricing plans and in human resources products, which exceeds the
+product-decision framing dominant in the literature. And socio-organizational
+factors, such as who holds decision authority, plausibly shape how results are
+used; establishing this would require surveys or interviews with practitioners
+and is left as future work.
+
+\section{From Practice to Papers}
+
+An agenda is of little use if its results stay in engineering blogs. In the
+catalog, every document has corporate authorship and only one became a
+preprint, while the global literature on continuous experimentation reports
+high industry--academia collaboration \cite{auer2018current}. The companion
+article \cite{garcia2026gap} raises hypotheses for this gap: practitioners are
+rarely evaluated for publishing, researchers rarely have access to production
+systems, business metrics are confidential, and few regional venues value
+industrial reports with the rigor of a paper. Language is not the barrier,
+since the regional grey literature is already written largely in English. We
+propose four pathways, each directly actionable by the Ibero-American software
+engineering community.
+
+\emph{Pairing.} Each problem in Table~\ref{tab:agenda} can be run as a joint
+study in which the company contributes the system and the data and an academic
+group contributes design, analysis and writing. \emph{Confidentiality-preserving
+reporting.} Studies can be specified so that every reported quantity is
+relative (ratios, normalized effects, precision gains), as in the power census
+of P1. \emph{Formats.} Experience reports and replications of published
+designs, such as the one proposed in P5, are short and low-risk first
+publications for an industrial team. \emph{An open evidence base.} The catalog
+is versioned and archived, and can become a living dataset to which companies
+submit new documents and researchers add appraisals.
+
+The feasibility of this conversion is not hypothetical. The LATAM Airlines
+preprint \cite{ferrariortiz2026switchback} shows a regional company disclosing
+the design of pricing experiments in an open repository, and the secondary
+study of \cite{erthal2022literature}, presented at this conference, shows
+regional research on continuous experimentation that the reference review does
+not cite.
+
+\section{Limitations}
+
+The agenda rests on grey literature, which measures what companies chose to
+publish. The candidate universe was built partly from the existence of an
+engineering blog, so the catalog cannot estimate how widespread the practice
+is, and eight companies do not represent the sector. Five of the eight are
+Brazilian, although candidates were drawn from Argentina, Brazil, Chile,
+Colombia, Mexico and Peru, which more likely reflects language and indexing
+bias than an absence of practice elsewhere. Document-level quality appraisal
+is still in progress, so we report the existence of evidence and not its
+strength. The status of each topic in the literature is taken from reference
+reviews; screening of the academic layer is ongoing, and regional academic
+work on some of these problems may yet be found. Finally, the proposed studies
+are sketches whose feasibility depends on the willingness of companies to
+share data.
+
+\section{Conclusion}
+
+Latin American companies document experimentation practice that operates
+under the conditions the OCE literature lists as open problems. We proposed
+reading those conditions as a research program, experimentation under
+scarcity, with six problems anchored in documented cases, a study sketch for
+each and four pathways to bring the results into the peer-reviewed record. We
+invite research groups and industrial teams in the region to take up any of
+the six problems, and to contribute cases to the catalog.
+
+\section*{Artifact Availability}
+
+% PENDENTE (autor): depositar o catálogo da literatura cinzenta (empresas,
+% documentos, cópias arquivadas e avaliação AACODS) em repositório com
+% identificador persistente e informar o DOI aqui.
+The catalog of companies and documents, with archived copies and appraisal
+records, is part of the replication package of the review and will be made
+available in a public archival repository under a CC BY 4.0 license.
+
+\section*{Disclosure}
+
+% PENDENTE (autor): confirmar a redação com a empresa e com a orientação.
+The author is employed by LATAM Airlines, one of the eight companies in the
+catalog. The company was included and appraised under the same criteria as the
+others, using public documents only.
+
+\section*{Acknowledgments}
+
+% PENDENTE (autor): o CIbSE exige declarar o conteúdo gerado por IA nesta
+% seção e citar o sistema usado. Completar com a ferramenta e a versão, e
+% indicar as seções afetadas.
+Generative AI tools were used to support the drafting and revision of this
+manuscript, under the direction and full review of the author, who is
+responsible for all content. [Tool and version to be stated by the author.]
+
+\IfFileExists{sbc.bst}{\bibliographystyle{sbc}}{\bibliographystyle{apalike}}
+\bibliography{references}
+
+\end{document}
