@@ -96,8 +96,9 @@
 
 \usepackage[hidelinks,breaklinks=true]{hyperref}
 \hypersetup{
-  pdftitle={Experimentação online controlada na América Latina: uma revisão
-            multivocal da lacuna entre prática documentada e produção científica},
+  pdftitle={Experimentação online controlada na América Latina: primeira fase
+            de uma revisão multivocal da lacuna entre prática documentada e
+            produção científica},
   pdfauthor={Marcus Garcia},
   pdfsubject={Revisão multivocal de literatura},
   pdfkeywords={Experimentação online controlada; Teste A/B; Revisão multivocal
@@ -105,6 +106,12 @@
                América Latina},
 }
 \urlstyle{same}
+
+% Versão cega para avaliação por pares (`make cega`): omite autoria, filiação,
+% declaração de conflito de interesses, agradecimentos e metadados do PDF.
+\newif\ifcega
+\ifdefined\VERSAOCEGA \cegatrue \fi
+\ifcega \hypersetup{pdfauthor={}} \fi
 
 % =====================================================================
 \begin{document}
@@ -116,26 +123,29 @@
 %  Título, autoria e filiação
 % ---------------------------------------------------------------------
 \begin{justify}
-{\large\bfseries Experimentação online controlada na América Latina: uma
-revisão multivocal da lacuna entre prática documentada e produção
+{\large\bfseries Experimentação online controlada na América Latina: primeira
+fase de uma revisão multivocal da lacuna entre prática documentada e produção
 científica\par}
 
 \vspace{4pt}
 
 {\large\bfseries\itshape Online controlled experimentation in Latin America:
-a multivocal review of the gap between documented practice and scientific
-production\par}
+first phase of a multivocal review of the gap between documented practice and
+scientific production\par}
 \end{justify}
 
 \vspace{10pt}
 
+\ifcega\else
 \begin{flushleft}
+% PENDENTE (autor): decidir com a orientação a coautoria.
 \textbf{Marcus Garcia}\\
 Programa de Pós-Graduação em Ciência de Dados (PPGCD), Universidade Federal
 do Paraná (UFPR), Brasil\\
 \href{mailto:marcus.garcia@ufpr.br}{marcus.garcia@ufpr.br} $\cdot$
 \href{https://orcid.org/0009-0007-3907-9982}{https://orcid.org/0009-0007-3907-9982}
 \end{flushleft}
+\fi
 
 \vspace{8pt}
 
@@ -149,37 +159,29 @@ do Paraná (UFPR), Brasil\\
 \noindent\textbf{Resumo}\par\smallskip
 
 \noindent\justifying
-\textbf{Introdução:} a experimentação online controlada (EOC), ou teste A/B, é
-o principal instrumento pelo qual organizações digitais convertem dados de uso
-em decisão de produto, e empresas latino-americanas a operam em nível
-comparável ao estado da prática global. A literatura acadêmica, contudo, é
-quase toda do Norte Global, e as revisões de referência tornam a região
-praticamente invisível: apenas 3 dos 143 estudos primários da revisão mais
-recente têm afiliação latino-americana identificada. O problema é a natureza da
-lacuna: ausência de prática, de capacidade científica ou de conversão da
-prática em conhecimento registrado. \textbf{Método:} revisão multivocal de
-literatura, relatada segundo o PRISMA 2020, em duas camadas. A camada formal
-cobriu oito bases, com fontes regionais (SciELO, SBC OpenLib, CLEI) e a
-SpringerLink, que a revisão de referência excluiu por limitação de seu motor. A
-camada cinzenta cobriu blogs, palestras, estudos de caso e preprints de 41
-empresas digitais da região, com arquivamento das fontes e avaliação pela
-AACODS. A triagem combina dupla revisão humana independente e pré-triagem por
-modelo de linguagem, sob rubrica derivada de critérios publicados.
-\textbf{Resultados parciais}: a primeira passada, em julho de 2026, reuniu
-14.676 registros na janela de 2000 a 2025, reduzidos a 13.759 pela
-deduplicação conjunta, teto que a revisão de pares limítrofes, já em andamento,
-ainda ajustará. Um ensaio da pré-triagem, sobre uma exportação inicial, indicou
-que a maior parte do que as bases devolve não é produção sobre EOC. A causa
-dominante do ruído é lexical: \textit{experimentation platform} nomeia também
-artefatos sem relação com EOC, de um simulador de robótica largamente citado a
-bancadas de teste de redes. Identificaram-se oito empresas de quatro países com
-evidência direta de prática, em corpus de 29 documentos, com repertório que
-inclui CUPED, \textit{switchback} temporal e \textit{multi-armed bandits}.
-\textbf{Conclusão:} os resultados parciais descartam a ausência de prática e
-tornam difícil sustentar a explicação por ausência de capacidade científica,
-deixando a falha de conversão como a explicação mais compatível com os dados;
-parte da invisibilidade regional é produzida pelos próprios instrumentos de
-recuperação.\par
+\textbf{Introdução:} a experimentação online controlada (EOC), ou teste A/B, sustenta
+decisões de produto em organizações digitais. Empresas latino-americanas a praticam em nível
+comparável ao estado da prática global, mas a literatura acadêmica é quase toda
+do Norte Global: apenas 3 dos 143 estudos primários da revisão mais recente têm
+afiliação latino-americana identificada. Não se sabe se a lacuna decorre de
+ausência de prática, de capacidade científica ou de conversão da prática em
+conhecimento registrado. \textbf{Método:} revisão multivocal de literatura,
+relatada segundo o PRISMA 2020, da qual se apresenta a primeira fase:
+identificação, deduplicação e camada cinzenta. A camada formal cobriu oito
+bases, incluídas fontes regionais e a SpringerLink, excluída da revisão de
+referência. A camada cinzenta cobriu a documentação pública de 41 empresas
+digitais da região. A triagem, em curso, combina dupla revisão humana e pré-triagem por
+modelo de linguagem. \textbf{Resultados:} a busca reuniu 14.676 registros,
+reduzidos a no máximo 13.759 pela deduplicação. Um ensaio da pré-triagem
+indicou que a maior parte do recuperado não trata de EOC, por ruído sobretudo
+lexical. Oito empresas de quatro países apresentaram
+evidência direta de prática, em 29 documentos, com repertório que inclui CUPED,
+\textit{switchback} temporal e \textit{multi-armed bandits}.
+\textbf{Conclusão:} os resultados parciais descartam a ausência de prática; a
+capacidade científica não é medida diretamente nesta fase; e a falha de
+conversão permanece como a hipótese mais compatível com os dados, a ser testada
+sobre o corpus triado. Parte da invisibilidade regional é produzida pelos
+próprios instrumentos de recuperação.\par
 
 \smallskip
 \noindent\textbf{Palavras-chave:} Experimentação online controlada; Teste A/B;
@@ -192,35 +194,29 @@ América Latina.\par
 
 \noindent\justifying\itshape
 \textbf{Introduction:} online controlled experimentation (OCE), or A/B testing,
-is the main instrument through which digital organizations convert usage data
-into product decisions, and Latin American companies run it at a level
-comparable to the global state of practice. The academic literature, however,
-is almost entirely from the Global North, and reference reviews render the
-region nearly invisible: only 3 of the 143 primary studies in the most recent
-review carry an identified Latin American affiliation. The problem is the
-nature of the gap: absence of practice, of scientific capacity, or of
-conversion into registered knowledge. \textbf{Method:} a multivocal literature
-review, reported following PRISMA 2020, in two layers. The formal layer covered
-eight databases, with regional sources (SciELO, SBC OpenLib, CLEI) and
-SpringerLink, which the reference review excluded over a search-engine
-limitation. The grey layer covered blogs, talks, case studies and preprints
-from 41 digital companies in the region, with source archiving and AACODS
-appraisal. Screening combines independent dual human review and language-model
-pre-screening, under a rubric derived from published criteria.
-\textbf{Partial results}: the first pass, in July 2026, gathered 14,676 records
-within the 2000--2025 window, reduced to 13,759 by joint deduplication --- an
-upper bound that the ongoing review of borderline duplicate pairs will still
-refine. A trial run of the pre-screening, on an early export, indicated that
-most of what the databases return is not OCE research. The dominant source of
-noise is lexical: experimentation platform also names artifacts unrelated to
-OCE, from a widely cited robotics simulator to network testbeds. Eight
-companies from four countries showed direct evidence of practice, in a corpus
-of 29 documents, with a repertoire including CUPED, temporal switchback designs
-and multi-armed bandits. \textbf{Conclusions:} partial results rule out an
-absence of practice and make a lack of scientific capacity hard to sustain,
-leaving a failure of conversion as the explanation most compatible with the
-data; part of the region's invisibility is produced by the information
-retrieval instruments themselves.\par
+underpins product decisions in digital organizations. Latin American companies practice it at a level
+comparable to the global state of practice, yet the academic literature is
+almost entirely from the Global North: only 3 of the 143 primary studies in the
+most recent review carry an identified Latin American affiliation. Whether
+the gap stems from absent practice, absent scientific capacity, or failed
+conversion of practice into registered knowledge is unknown.
+\textbf{Method:} a multivocal literature review, reported following PRISMA
+2020, of which this is the first phase: identification,
+deduplication and the grey layer. The formal layer covered eight databases,
+including regional sources and SpringerLink, which the reference review
+excluded. The grey layer covered the public documentation of 41 digital
+companies in the region. Screening, in progress, combines dual human review and
+language-model pre-screening. \textbf{Results:} the search gathered 14,676
+records, reduced to at most 13,759 by deduplication. A trial run of the
+pre-screening indicated that most of what was retrieved is not about OCE,
+owing mainly to lexical noise. Eight companies from four countries showed direct
+evidence of practice, in 29 documents, with a repertoire including CUPED,
+temporal switchback designs and multi-armed bandits. \textbf{Conclusions:}
+partial results rule out an absence of practice; scientific capacity is not
+measured directly at this stage; and a failure of conversion remains the
+hypothesis most compatible with the data, to be tested on the screened corpus.
+Part of the region's invisibility is produced by the retrieval instruments
+themselves.\par
 
 \smallskip
 \noindent\textbf{Keywords:} Online controlled experimentation; A/B testing;
@@ -294,7 +290,7 @@ corresponde a uma ausência de prática, a uma ausência de capacidade científi
 ou a uma falha de conversão da prática em conhecimento registrado e, portanto,
 não se sabe o que precisaria ser corrigido.} O objetivo do estudo é tornar essa
 lacuna visível e mensurável, respondendo à questão \textbf{qual é a magnitude e
-a natureza dela?}, desdobrada em seis questões específicas:
+a natureza dela?}, desdobrada em cinco questões específicas:
 
 \begin{enumerate}[label=\alph*),leftmargin=*,itemsep=2pt,topsep=4pt]
   \item QP1: qual é o panorama da produção acadêmica latino-americana sobre
@@ -308,9 +304,7 @@ a natureza dela?}, desdobrada em seis questões específicas:
         global de referência?
   \item QP4: qual é a magnitude da lacuna entre prática documentada e produção
         acadêmica, e que hipóteses explicativas emergem do corpus?
-  \item QP5: que problemas de pesquisa a região está singularmente posicionada
-        para investigar?
-  \item QP6: que viés de nomenclatura as buscas revelam, medido pela taxa de
+  \item QP5: que viés de nomenclatura as buscas revelam, medido pela taxa de
         falso-positivo de construto por base e pelos critérios de exclusão mais
         acionados?
 \end{enumerate}
@@ -357,9 +351,9 @@ para atingir poder estatístico, heterogeneidade entre mercados nacionais,
 infraestrutura e mercado de fornecedores que não correspondem ao cenário
 pressuposto pela literatura, entre outras) são operacionais padrão na América
 Latina e casos de exceção nos contextos que produziram a maior parte da
-literatura, de modo que documentar essa correspondência converte um diagnóstico
-de escassez em agenda de oportunidades, a contribuição mais acionável deste
-trabalho.
+literatura. Documentar a lacuna é, por isso, o passo que antecede a conversão
+de um diagnóstico de escassez em agenda de pesquisa; a derivação dessa agenda
+excede o escopo deste relato e é objeto de trabalho complementar.
 
 % ---------------------------------------------------------------------
 \section{Revisão estruturada da literatura}
@@ -399,7 +393,7 @@ as três acepções.
 1. EOC (adotado neste estudo): ensaio aleatorizado sobre software em produção,
 com usuários reais, para decisão de produto
   & O sistema e a decisão de produto. Teste A/B de um fluxo de finalização de
-    compra; Técnicas de redução de variância como CUPED no Nubank; \\
+    compra; técnicas de redução de variância, como o CUPED no Nubank \\
 \addlinespace
 2. Experimento controlado da engenharia de software empírica
   & A técnica ou ferramenta sob avaliação. Comparação de dois algoritmos de
@@ -614,7 +608,12 @@ referência que dá sentido a uma contagem baixa é a própria prática da regi�
 Como âncoras externas, recontou-se a participação latino-americana entre os
 primários da revisão de referência e entre as referências de um segundo
 mapeamento sistemático, ambas relatadas como ordem de grandeza e não como taxa
-normalizada.
+normalizada. Reconhece-se o custo dessa escolha: sem uma linha de base da
+participação latino-americana na produção indexada em computação, uma fatia da
+ordem de 2\% não distingue, por si só, uma lacuna específica de EOC da
+sub-representação geral da região, ponto retomado nas limitações.
+% PENDENTE (autor): medir na Scopus a participação latino-americana em
+% engenharia de software na janela 2000--2025 e relatar o valor aqui.
 
 % ---------------------------------------------------------------------
 \section{Análise dos estudos}
@@ -762,7 +761,7 @@ pesquisável. O próprio corpus guarda o contra-exemplo: um artigo do CLEI 2021,
 de afiliação costarriquenha, com o termo do construto apenas no título,
 publicado pela IEEE e recuperado só pela Scopus. Zero medido com instrumento
 estreito reflete o alcance da consulta, não uma propriedade da fonte --- é o
-mesmo mecanismo de invisibilidade que a QP6 interroga, aqui operando dentro do
+mesmo mecanismo de invisibilidade que a QP5 interroga, aqui operando dentro do
 próprio protocolo e detectado porque cada execução ficou registrada.
 
 A pré-triagem assistida, por sua vez, foi exercitada sobre a exportação
@@ -777,7 +776,7 @@ registros foram sinalizados para leitura de texto completo e 6, identificados
 como estudos secundários, entram por desvio deliberado do protocolo de origem.
 Classificados pelo papel da experimentação, 28 registros a usam como
 instrumento de avaliação, 25 são falso positivo de vocabulário, 20 a citam
-perifericamente e 15 a tomam como objeto. Dois números dão à QP6 sua resposta
+perifericamente e 15 a tomam como objeto. Dois números dão à QP5 sua resposta
 preliminar. O primeiro: apenas 11 dos 88 registros, recuperados por consulta
 desenhada especificamente para o construto, o sustentam de forma inequívoca ---
 somados exclusões e limítrofes, 87,5\% do que a base devolveu não é, ou não é
@@ -820,7 +819,7 @@ e outro método. Contra o mesmo conjunto, medida sobre o corpus anterior à
 reconsolidação, a busca deste estudo recuperava 52 das 82, ou 63,4\%: 93,3\% na
 SpringerLink, 62,5\% na IEEE Xplore, 60,5\% na ACM, alcançada só pela
 alternativa documentada, e nada em Taylor \& Francis, De Gruyter e ACTA. As 30
-ausentes respondem à QP6 de fora para dentro: 25 não trazem termo algum do
+ausentes respondem à QP5 de fora para dentro: 25 não trazem termo algum do
 bloco nuclear no título e, como a alternativa à ACM indexa apenas títulos, são
 inalcançáveis por construção, de modo que o limite é de vocabulário, não de
 cobertura. As 5 restantes eram defeito próprio, todas da ACM e com \textit{A/B
@@ -900,66 +899,30 @@ colaboração indústria--academia alta; do regional, os 29 documentos têm auto
 corporativa e um único preprint toca o circuito acadêmico, de modo que a medida
 acadêmica depende da triagem. A comparação sistemática do corpus acadêmico
 regional com as dezenove categorias de extração da revisão de referência
-depende do encerramento da triagem, mas já é possível confrontar o repertório
-técnico documentado na prática regional com a situação de cada técnica na
-literatura global, o que a tabela~\ref{tab:repertorio} apresenta.
-
-\begingroup
-\small
-\setstretch{1.1}
-\begin{longtable}{@{}L{0.32\textwidth}L{0.64\textwidth}@{}}
-\caption{Repertório técnico documentado na região e sua situação na literatura
-global de referência}
-\label{tab:repertorio}\\
-\toprule
-\textbf{Técnica documentada na região} &
-\textbf{Situação na literatura global e leitura do contraste} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{Técnica documentada na região} &
-\textbf{Situação na literatura global e leitura do contraste} \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-Redução de variância por CUPED
-  & Assinalada por \textcite{quin2024abtesting} como pouco explorada: a região
-    opera em produção uma técnica que a literatura declara fronteira \\
-\addlinespace
-Switchback temporal e interferência entre unidades
-  & Problema aberto de desenho experimental
-    \parencite{larsen2024statistical}; único caso do corpus regional que já
-    produziu preprint em repositório aberto \\
-\addlinespace
-Multi-armed bandits e alocação adaptativa
-  & Coberta, porém concentrada em grandes plataformas do Norte Global; uso
-    regional sob restrição de tráfego, condição pouco representada na
-    literatura \\
-\addlinespace
-Inferência causal quase-experimental
-  & Fronteira estatística \parencite{larsen2024statistical}, aplicada
-    regionalmente onde a aleatorização é inviável, em precificação e jogos \\
-\addlinespace
-Construção de plataformas próprias
-  & Discutida sob o enquadramento de construir ou comprar; predomina
-    regionalmente a construção própria, sem estudo que explique a escolha \\
-\addlinespace
-Experimentação multipaís
-  & Heterogeneidade de efeito tratada como verificação de robustez; na região
-    ela é estrutural, e não verificação \\
-\end{longtable}
-\endgroup
+depende do encerramento da triagem, mas o repertório técnico documentado já
+pode ser confrontado com a situação de cada técnica na literatura global. A
+redução de variância por CUPED, operada em produção no Nubank
+\parencite{borges2025cuped}, é assinalada por \textcite{quin2024abtesting}
+como pouco explorada; os desenhos de \textit{switchback} para interferência
+entre unidades, documentados na LATAM Airlines
+\parencite{ferrariortiz2026switchback}, tratam de problema que
+\textcite{larsen2024statistical} listam como aberto; e a inferência causal
+quase-experimental, aplicada onde a aleatorização é inviável, figura na mesma
+revisão como fronteira estatística. \textit{Multi-armed bandits} e alocação
+adaptativa, plataformas próprias e experimentação em vários países completam o
+repertório.
 
 A síntese, que sustenta a QP4, autoriza uma afirmação que a contagem de
 publicações, sozinha, não autorizaria: o repertório técnico documentado na
 região não é defasado em relação ao estado da arte. Em pelo menos dois pontos,
 a redução de variância e os desenhos para interferência, a prática regional
-opera exatamente sobre aquilo que a literatura internacional identifica como
-fronteira em aberto. A primeira das três explicações concorrentes, a de que a
-prática não existiria em volume relevante, fica descartada pela evidência; e a
-segunda, a de ausência de capacidade científica, torna-se difícil de sustentar
-diante do nível técnico observado.
+opera sobre aquilo que a literatura internacional identifica como fronteira em
+aberto. A primeira das três explicações concorrentes, a de que a prática não
+existiria em volume relevante, fica descartada pela evidência. A segunda, a de
+ausência de capacidade científica, não é testada diretamente por este corpus:
+a prática documentada tem autoria corporativa e mede a competência técnica das
+equipes, não a capacidade de pesquisa das instituições da região. O nível
+técnico observado a torna menos plausível, sem descartá-la.
 
 % ---------------------------------------------------------------------
 \section{Discussão: lacunas de pesquisa}
@@ -972,12 +935,12 @@ devolvem zero ou quase zero registros sobre o construto, e uma participação
 latino-americana de 3 estudos primários em 143 na revisão de referência
 \parencite{quin2024abtesting}. A contagem final do corpus acadêmico incluído
 --- e, com ela, a linha do tempo que contrasta, ano a ano, o volume de prática
-documentada com o de publicação --- pertence à triagem em curso e integra a
-versão final deste relato. A leitura decisiva desse contraste é negativa, no
-sentido lógico: ele não indica déficit de capacidade científica. A evidência
-parcial descarta a primeira explicação concorrente e enfraquece a segunda, o
-que deixa a terceira, a falha de conversão, como a mais compatível com os
-dados. E conversão é processo informacional, não cognitivo: depende de canais,
+documentada com o de publicação --- pertence à triagem em curso e será objeto
+de relato posterior. A leitura decisiva desse contraste é negativa, no sentido
+lógico: ele não indica déficit de competência técnica. A evidência parcial
+descarta a primeira explicação concorrente e torna a segunda menos plausível,
+sem testá-la diretamente, o que deixa a terceira, a falha de conversão, como a
+hipótese mais compatível com os dados. E conversão é processo informacional, não cognitivo: depende de canais,
 incentivos, formatos e instituições, não de competência técnica.
 
 Do contraste vem a magnitude que a QP4 interroga; do corpus emergem as
@@ -1019,79 +982,13 @@ exclusão mais frequente, qualquer revisão sobre o tema que não a trate está
 sujeita a erro de estimativa considerável, e a produção regional, já escassa em
 números absolutos, é a primeira a desaparecer sob esse ruído.
 
-\subsection{Uma agenda de pesquisa, e não uma queixa}
-
-Concluir que a região deveria \enquote{publicar mais} seria pouco acionável;
-uma conclusão útil nomeia problemas. O valor do catálogo cinzento não está
-apenas em provar que a prática existe, mas em que os casos apontam questões
-abertas específicas para as quais a região detém o cenário empírico. Em
-resposta à QP5, a tabela~\ref{tab:agenda} deriva seis, cada um ancorado em caso
-documentado e listado como aberto ou pouco explorado na literatura de
-referência.
-
-% NOTA DE CONVERSÃO: o texto acima anuncia seis problemas de pesquisa, mas o
-% documento .docx de origem traz apenas quatro linhas (A1--A4) nesta tabela.
-% As linhas A5 e A6 não existem no original e não foram inventadas aqui.
-\begingroup
-\footnotesize
-\setstretch{1.05}
-\begin{longtable}{@{}L{0.04\textwidth}L{0.46\textwidth}L{0.44\textwidth}@{}}
-\caption{Agenda de pesquisa derivada da prática regional publicamente
-documentada}
-\label{tab:agenda}\\
-\toprule
- & \textbf{Problema aberto} & \textbf{Cenário regional documentado} \\
-\midrule
-\endfirsthead
-\toprule
- & \textbf{Problema aberto} & \textbf{Cenário regional documentado} \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-A1 & Baixo poder estatístico: com amostras menores que as das plataformas
-     globais, a redução de variância deixa de ser otimização e vira condição de
-     viabilidade
-   & O CUPED no Nubank, que a revisão de referência assinala como pouco
-     explorado, é prática regional na fronteira declarada \\
-\addlinespace
-A2 & Alocação adaptativa sob escassez de tráfego: bandits prometem melhor uso
-     de tráfego escasso, mas trocam inferência por arrependimento. Quando essa
-     troca compensa?
-   & Multi-armed bandits no Itaú e otimização bayesiana online na plataforma do
-     Mercado Libre \\
-\addlinespace
-A3 & Plataformas próprias sob infraestrutura heterogênea: a literatura sobre
-     construir ou comprar pressupõe um mercado de fornecedores adequado ao
-     cenário. Por que as empresas regionais constroem?
-   & Plataformas construídas de forma independente em grandes redes de mídia e
-     no comércio eletrônico \\
-\addlinespace
-A4 & Experimentos multipaís: um mesmo lançamento abrange moedas, regulações,
-     dispositivos e condições de rede distintas, tornando os efeitos
-     heterogêneos por construção
-   & Operadores regionais que executam um único produto em muitos mercados
-     nacionais. Mercado Libre e Rappi entre eles, e o par
-     Nuvemshop--Tiendanube, com experimentação de produto documentada nos lados
-     brasileiro e hispano-americano \\
-\end{longtable}
-\endgroup
-
-O padrão é consistente: as restrições que tornam esses problemas difíceis
-(tráfego mais escasso, heterogeneidade de mercado, interferência entre
-unidades) são as condições operacionais padrão da região, e figuram como casos
-de exceção nos contextos que produziram a maior parte da literatura. A região
-não precisa criar cenários de pesquisa artificiais, porque já os habita. Duas
-observações adicionais decorrem do catálogo. A prática documentada aplica
-repetidamente a EOC para além da superfície do produto (em gestão de receitas,
-em desenho de planos de preço e mesmo em produtos de recursos humanos), o que
-extravasa o enquadramento de decisão de produto dominante na literatura e é, em
-si, objeto digno de estudo. E fatores socio-organizacionais, como a alçada
-decisória e dimensões de cultura organizacional
-\parencite{hofstede2010cultures}, plausivelmente moldam a forma como essas
-decisões são tomadas; estabelecê-lo exigiria levantamento ou entrevistas com
-profissionais, o que se delimita explicitamente como trabalho futuro e não se
-afirma aqui.
+Concluir que a região deveria \enquote{publicar mais} seria pouco acionável.
+O catálogo cinzento não apenas prova que a prática existe: seus casos apontam
+problemas abertos para os quais a região detém o cenário empírico, porque as
+restrições que os tornam difíceis (tráfego escasso, heterogeneidade de
+mercado, interferência entre unidades) são, ali, condição operacional padrão.
+A derivação de uma agenda de pesquisa a partir desses casos excede o escopo
+deste relato e é objeto de trabalho complementar.
 
 % ---------------------------------------------------------------------
 \section{Considerações finais}
@@ -1106,7 +1003,8 @@ verificável: oito empresas de quatro países apresentam evidência direta e
 repertório que inclui CUPED, \textit{switchback} temporal, \textit{multi-armed
 bandits} e inferência causal quase-experimental, que a literatura internacional
 aponta, em parte, como fronteiras pouco exploradas. Isso descarta a primeira
-explicação e enfraquece a segunda. Essa prática quase não atravessa a fronteira
+explicação e torna a segunda menos plausível, sem testá-la diretamente. Essa
+prática quase não atravessa a fronteira
 do registro: as fontes regionais indexadas com medição válida devolveram
 resultados nulos ou quase nulos, a participação regional na revisão de
 referência é da ordem de 2\% e nenhuma das 82 referências da segunda âncora traz
@@ -1114,16 +1012,18 @@ afiliação regional. E parte da invisibilidade é produzida pelos próprios
 instrumentos: em uma exportação preliminar da base mais precisa, 87,5\% do que
 ela devolveu não sustenta o construto, com a homonímia como critério mais
 acionado, e a exclusão de uma base editorial inteira do protocolo da revisão de
-referência atinge desproporcionalmente a produção da região. Em síntese: a QP2 e
-a QP5 estão respondidas; a QP1, a QP3, a QP4 e a QP6 têm resposta parcial e
-completam-se com o encerramento da triagem; a QP6, em particular, porque sua
+referência atinge desproporcionalmente a produção da região. Em síntese: a QP2
+está respondida quanto à existência de evidência, restando a avaliação de sua
+força; a QP1, a QP3, a QP4 e a QP5 têm resposta parcial e
+completam-se com o encerramento da triagem; a QP5, em particular, porque sua
 medida quantitativa, a taxa de falso positivo por base, vem de exportação
 preliminar e ainda precisa ser refeita sobre o corpus vigente.
 
 A contribuição para a Ciência da Informação está menos no diagnóstico,
 recorrente e pouco acionável, de que \enquote{a região publica pouco}, e mais na
-demonstração de que a lacuna é problema de conversão, situado no processo de
-comunicação científica, e não de capacidade: conhecimento válido está sendo
+evidência de que a lacuna é mais bem descrita como problema de conversão,
+situado no processo de comunicação científica, do que como ausência de
+prática: conhecimento válido está sendo
 produzido, validado empiricamente em sistemas de larga escala e comunicado em
 canais informais que não o preservam, não o indexam e não o tornam citável.
 Acrescente-se a contribuição metodológica: o registro quantificado de como a
@@ -1133,30 +1033,57 @@ domínio inteiro.
 \subsection{Limitações}
 
 \textbf{Estágio da pesquisa.} Esta é a limitação mais importante: o relato
-descreve pesquisa em andamento, a triagem por construto está em curso, ainda sem
-veredito consolidado, e nenhuma contagem é de inclusão, de modo que as sínteses
-quantitativas da lacuna permanecem incompletas; a pré-triagem exercitada até
-aqui, o ensaio sobre a exportação preliminar da Scopus e o piloto pareado de 100
-registros sobre o corpus vigente, caracteriza o instrumento, não o corpus, e
-seus vereditos permanecem sujeitos a confirmação humana. Algumas outras
-limitações como falta de abstract ou problemas de acessos a algumas bases ainda
-devem ser contornados.
+descreve a primeira fase de uma pesquisa em andamento, a triagem por construto
+está em curso, ainda sem veredito consolidado, e nenhuma contagem é de
+inclusão, de modo que as sínteses quantitativas da lacuna permanecem
+incompletas; a pré-triagem exercitada até aqui, o ensaio sobre a exportação
+preliminar da Scopus e o piloto pareado de 100 registros sobre o corpus
+vigente, caracteriza o instrumento, não o corpus, e seus vereditos permanecem
+sujeitos a confirmação humana.
+
+\textbf{Linha de base.} A participação regional de cerca de 2\% na revisão de
+referência não foi confrontada com a participação latino-americana na produção
+indexada em computação ou em engenharia de software. Sem essa linha de base, a
+contagem baixa é compatível tanto com uma lacuna específica de EOC quanto com
+a sub-representação geral da região; é o contraste com a prática documentada,
+e não a porcentagem isolada, que sustenta o argumento.
+
+\textbf{Camada cinzenta.} O universo de 41 candidatas foi montado, em parte,
+pela existência de blog de engenharia, o que seleciona empresas dispostas a
+documentar: o corpus mede visibilidade, não prevalência, e oito empresas com
+29 documentos não autorizam generalização ao setor. A avaliação AACODS
+documento a documento ainda não foi aplicada, de modo que se relata a
+existência de evidência, não a sua força. A declaração de conflito de
+interesses, ao final, registra o vínculo do autor com uma das empresas do
+corpus.
+
+\textbf{Cobertura das fontes.} SpringerLink e DBLP não exportam resumo, o que
+restringe a triagem desses registros ao título ou ao texto completo; a ACM
+Digital Library ficou fora por falta de acesso institucional e foi substituída
+pela DBLP, que indexa apenas títulos; três dos seis recortes do CLEI não têm
+medição válida; e a medida de recuperação contra a segunda âncora, de 63,4\%,
+é anterior à reconsolidação do corpus.
+% PENDENTE (autor): identificar, na metodologia, quem são os dois revisores
+% independentes e o terceiro revisor da triagem em duplicata.
 
 \textbf{Trabalhos futuros.} Seguem-se o \textit{snowballing} a partir das
 sementes definidas, a triagem em duplicata com relato do kappa e a extração que
-permitirá responder às seis questões específicas, incluindo a comparação do
+permitirá responder às cinco questões específicas, incluindo a comparação do
 corpus regional com as dezenove categorias da revisão de referência e a
 remedição da taxa de falso positivo de construto por base sobre o corpus
-vigente, que completa a QP6. Um desenho barato testa a hipótese da defasagem:
+vigente, que completa a QP5. Segue-se também a medição da linha de base
+regional, pela participação latino-americana na produção indexada em engenharia
+de software na mesma janela. Um desenho barato testa a hipótese da defasagem:
 medir, com as mesmas facetas de ano da Scopus, o atraso de publicação da região
 em uma prática adjacente em que ela acabou publicando, como métodos ágeis ou
 DevOps: se a curva de EOC repetir a defasagem histórica, trata-se de defasagem;
 se não, de falha de conversão. Delimitam-se ainda o levantamento junto a
-profissionais, necessário para os fatores socio-organizacionais apenas aventados
-aqui, e a investigação sobre o quanto a exclusão de bases editoriais inteiras
+profissionais, necessário para examinar fatores socio-organizacionais que este
+relato não aborda, e a investigação sobre o quanto a exclusão de bases
+editoriais inteiras
 distorce não só o retrato regional, mas o global. Este relato fecha a fase de
-identificação e deduplicação; a versão final incorpora os resultados da triagem
-e da extração aqui delimitadas.
+identificação e deduplicação; os resultados da triagem e da extração aqui
+delimitadas serão objeto de relato posterior.
 
 % ---------------------------------------------------------------------
 \section{Uso de inteligência artificial e ferramentas digitais}
@@ -1243,10 +1170,29 @@ quem cabe a responsabilidade exclusiva por todo o conteúdo e pela verificação
 cada afirmação contra as fontes primárias.
 
 % ---------------------------------------------------------------------
+\section{Conflito de interesses}
+% ---------------------------------------------------------------------
+% PENDENTE (autor): confirmar a redação com a empresa e com a orientação antes
+% da submissão. Se for verdadeiro, acrescentar: ``Nenhuma informação interna
+% foi utilizada, e a empresa não participou do desenho do estudo, da análise
+% nem da redação deste relato.''
+
+\ifcega
+Declaração informada nos metadados da submissão e nos comentários aos editores,
+para preservar a avaliação cega.
+\else
+O autor mantém vínculo profissional com a LATAM Airlines, uma das oito empresas
+com evidência direta de prática relacionadas na tabela~\ref{tab:empresas}. A
+empresa integrou o universo de candidatas e foi avaliada pelos mesmos critérios
+aplicados às demais, exclusivamente a partir de documentos públicos.
+\fi
+
+% ---------------------------------------------------------------------
 %  Referências
 % ---------------------------------------------------------------------
 \printbibliography[title={Referências}]
 
+\ifcega\else
 % ---------------------------------------------------------------------
 \section{Agradecimentos}
 % ---------------------------------------------------------------------
@@ -1256,5 +1202,6 @@ professoras Denise Fukumi Tsunoda, Sônia Maria Breda e Vera Lucia Belo Chagas,
 pelas contribuições a este trabalho e pelo conhecimento que, em tão pouco tempo,
 abriu novas fronteiras acadêmicas ao autor --- o primeiro passo de sua formação
 como um futuro pesquisador.
+\fi
 
 \end{document}
