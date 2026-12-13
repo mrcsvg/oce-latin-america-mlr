@@ -1,25 +1,40 @@
 # Experimentação online controlada na América Latina
 
-Manuscrito em LaTeX de **“Experimentação online controlada na América Latina:
-uma revisão multivocal da lacuna entre prática documentada e produção
-científica”**, revisão multivocal de literatura (MLR) relatada segundo o PRISMA
-2020.
+Dois artigos em LaTeX derivados de uma revisão multivocal de literatura (MLR)
+sobre experimentação online controlada na América Latina, relatada segundo o
+PRISMA 2020:
+
+1. **Diagnóstico** (`main.tex`, em português): “Experimentação online controlada
+   na América Latina: primeira fase de uma revisão multivocal da lacuna entre
+   prática documentada e produção científica”, para a revista [AtoZ: novas
+   práticas em informação e conhecimento](https://www.revistas.ufpr.br/atoz).
+2. **Agenda** (`cibse/main.tex`, em inglês): “Experimenting under Scarcity: A
+   Research Agenda for Online Controlled Experimentation Grounded in Latin
+   American Industrial Practice”, para a trilha de ideias emergentes do
+   [CIbSE 2027](https://conf.researchr.org/home/cibse-2027).
+
+A divisão de conteúdo entre os dois, o cronograma e as pendências estão em
+[`docs/plano-dois-artigos.md`](docs/plano-dois-artigos.md).
 
 **Autor:** Marcus Garcia — Programa de Pós-Graduação em Ciência de Dados
 (PPGCD), Universidade Federal do Paraná (UFPR)
 · [ORCID 0009-0007-3907-9982](https://orcid.org/0009-0007-3907-9982)
 
-Formato base para submissão à revista [AtoZ: novas práticas em informação e
-conhecimento](https://www.revistas.ufpr.br/atoz).
-
 ## Estrutura
 
 ```
 .
-├── main.tex                              # manuscrito completo
-├── referencias.bib                       # 30 referências (BibTeX/biblatex)
+├── main.tex                              # artigo 1 (AtoZ)
+├── referencias.bib                       # referências do artigo 1 (biblatex)
 ├── figuras/
 │   └── figura1-paises-afiliacao.png      # Figura 1
+├── cibse/
+│   ├── main.tex                          # artigo 2 (CIbSE 2027)
+│   ├── references.bib                    # referências do artigo 2 (BibTeX)
+│   ├── sbc-fallback.sty                  # aproximação do modelo da SBC (rascunho)
+│   └── Makefile
+├── docs/
+│   └── plano-dois-artigos.md             # plano, cronograma e pendências
 ├── Makefile                              # atalhos de compilação
 └── .gitignore
 ```
@@ -30,8 +45,13 @@ Requer uma distribuição TeX com `biblatex`, `biblatex-apa` e **Biber**
 (TeX Live 2021+, MiKTeX ou Overleaf).
 
 ```bash
-make            # equivale a: latexmk -pdf main.tex
+make            # artigo 1: equivale a latexmk -pdf main.tex
+make cega       # artigo 1 sem autoria, para avaliação por pares (main-cega.pdf)
+make cibse      # artigo 2: cibse/main.pdf (pdfLaTeX + BibTeX)
 ```
+
+O artigo 2 usa o modelo da SBC. Copie `sbc-template.sty` e `sbc.bst` do modelo
+oficial para `cibse/`; sem eles, o rascunho compila com uma aproximação local.
 
 Ou manualmente:
 
@@ -73,14 +93,15 @@ bibliografia como *Biber* (Menu → Settings).
 
 Este manuscrito foi convertido a partir do arquivo
 `artigo_formato_atozexperimentacaoonlineAL.docx`. O conteúdo textual foi
-transposto integralmente, sem edição de mérito. Duas observações do original
+transposto integralmente na conversão; as edições de mérito posteriores estão
+descritas no plano. Duas observações do original
 ficam registradas para revisão do autor:
 
-1. **Tabela 7 (agenda de pesquisa).** O texto que a antecede anuncia *seis*
-   problemas de pesquisa, mas o `.docx` de origem traz apenas quatro linhas
-   (A1–A4). As linhas A5 e A6 não foram inventadas; há um comentário marcando o
-   ponto em `main.tex`.
+1. **Tabela 7 (agenda de pesquisa).** O texto que a antecedia anunciava *seis*
+   problemas de pesquisa, mas o `.docx` de origem trazia apenas quatro linhas
+   (A1–A4). A agenda saiu deste artigo e foi desenvolvida no artigo do CIbSE,
+   com os seis problemas.
 2. **Referências.** As 30 entradas do `.bib` reproduzem exatamente a lista do
-   original. A APA 7 dispensa o “Recuperado de” antes de URLs de fontes com data
+   original; com a saída da agenda, 29 são citadas no artigo 1. A APA 7 dispensa o “Recuperado de” antes de URLs de fontes com data
    fixa, de modo que a expressão não aparece no PDF, ainda que conste do
    `.docx`; e a edição de Hofstede et al. (2010) é localizada como “3ª ed.”.
